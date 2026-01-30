@@ -1,0 +1,22 @@
+# --- JAVA / SPRING BOOT ---
+target/
+*.class
+*.jar
+*.war
+.mvn/
+mvnw
+mvnw.cmd
+
+# --- ANGULAR / NODE ---
+node_modules/
+dist/
+package-lock.json
+.angular/
+
+# --- IDEs & SISTEMA ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log

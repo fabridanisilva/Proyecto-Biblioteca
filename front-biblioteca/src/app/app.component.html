@@ -1,0 +1,157 @@
+<div class="container mt-4"> <h1 class="text-center mb-4">📚 Biblioteca Digital</h1>
+    <div style="padding: 20px; font-family: sans-serif;">
+<h1>📚 Biblioteca Digital</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card p-3 mb-3 bg-warning-subtle border-warning">
+            <h4 class="text-warning-emphasis">👤 Paso 1: Seleccionar Cliente</h4>
+            
+            <div class="input-group">
+                <label class="input-group-text bg-white">Cliente:</label>
+                
+                <select class="form-select" [(ngModel)]="idClienteInput">
+                    <option [ngValue]="0" disabled selected>-- Elige quién retira --</option>
+                    
+                    @for (cliente of clientes; track cliente.id) {
+                        <option [ngValue]="cliente.id">
+                            {{ cliente.nombre }} {{ cliente.dni }} (ID: {{ cliente.id }})
+                        </option>
+                    }
+                </select>
+                
+            </div>
+            
+            
+
+            <div class="form-text text-muted mt-2">
+                * Selecciona un cliente de la lista antes de prestar.
+            </div>
+
+            <div class="card p-3 shadow-sm border-0">
+            <h5 class="text-secondary">📝 ¿Es un cliente nuevo?</h5>
+            <div class="d-flex gap-2"> 
+                <input type="text" class="form-control" [(ngModel)]="nuevoCliente.nombre" placeholder="Nombre">
+                <label for="dni">dni:
+                    <input type="text" class="form-control" [(ngModel)]="nuevoCliente.dni" placeholder="dni" >
+                </label>
+                <button class="btn btn-dark" (click)="guardarCliente()">
+                    +
+                </button>
+            </div>
+        </div>
+        </div>
+        
+        
+</div>
+
+<div class="col-md-7">
+        <div class="card p-3 mb-3 bg-light">
+            <h4>➕ Paso 2: Nuevo Libro</h4>
+            <div class="input-group">
+                <input type="text" class="form-control" [(ngModel)]="nuevoLibro.titulo" placeholder="Título">
+                <input type="text" class="form-control" [(ngModel)]="nuevoLibro.autor" placeholder="Autor">
+                <input type="number" class="form-control" [(ngModel)]="nuevoLibro.copias" placeholder="Stock" style="max-width: 80px;">
+                <button class="btn btn-success" (click)="guardarLibro()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-4">📖 Catálogo de Libros</h3>
+
+<table class="table table-striped table-hover table-bordered shadow-sm">
+    <thead class="table-dark"> 
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Autor</th>
+        <th>Stock</th>
+        <th class="text-center">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    @for (libro of libros; track libro.id) {
+        <tr class="align-middle"> 
+            <td>{{ libro.id }}</td>
+            <td class="fw-bold">{{ libro.titulo }}</td>
+            <td>{{ libro.autor }}</td>
+
+            <td>
+                <span class="badge" [class.bg-danger]="libro.copias === 0" [class.bg-success]="libro.copias > 0">
+                    {{ libro.copias }}
+                </span>
+            </td>
+
+            <td class="text-center">
+            <button (click)="prestar(libro.id)" class="btn btn-primary btn-sm me-2">
+                Prestar 📉
+            </button>
+            <button (click)="borrarLibro(libro.id)" class="btn btn-danger btn-sm">
+                Eliminar 🗑️
+            </button>
+            </td>
+        </tr>
+    } @empty {
+        <tr>
+            <td colspan="5" class="text-center text-muted py-3">No hay libros en la biblioteca...</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+
+<hr class="my-5"> <h3 class="mb-3">📂 Historial de Préstamos</h3>
+
+<div class="card shadow-sm">
+<table class="table table-hover mb-0">
+    <thead class="table-light">
+        <tr>
+            <th>ID Préstamo</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (prestamo of prestamos; track prestamo.id) {
+            <tr class="align-middle">
+                <td>#{{ prestamo.id }}</td>
+                <td>{{ prestamo.fechaPrestamo }}</td>
+                <td>
+                    <span class="text-muted">👤 ID:</span> {{ prestamo.cliente?.id }}
+                </td>
+                
+                <td>
+                        @if (prestamo.fechaDevolucion) {
+                        <span class="badge rounded-pill bg-success">
+                            ✅ Devuelto
+                        </span>
+                    } @else {
+                            <span class="badge rounded-pill bg-warning text-dark">
+                            ⏳ Pendiente
+                        </span>
+                    }
+                </td>
+
+                <td>
+                    @if (!prestamo.fechaDevolucion) {
+                        <button (click)="devolver(prestamo.id)" class="btn btn-outline-primary btn-sm">
+                            Devolver ↩️
+                        </button>
+                    }
+                </td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="5" class="text-center py-4 text-muted">
+                No hay préstamos registrados en el sistema.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+</div>
+</div>
